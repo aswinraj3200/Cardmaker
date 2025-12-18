@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- LEFT PANEL: CONTROLS -->
+        <aside class="controls-panel">
+            <header>
+                <h1>Card Generator</h1>
+                <p>Create beautiful cards in seconds.</p>
+            </header>
+
+            <div class="control-group">
+                <label>Theme Style</label>
+                <div class="theme-switcher">
+                    <button class="theme-btn active" data-theme="modern">Modern</button>
+                    <button class="theme-btn" data-theme="minimal">Minimal</button>
+                    <button class="theme-btn" data-theme="glass">Glass</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="input-title">Card Title</label>
+                <input type="text" id="input-title" placeholder="Jane Doe" maxlength="30">
+            </div>
+
+            <div class="control-group">
+                <label for="input-subtitle">Subtitle / Job Title</label>
+                <input type="text" id="input-subtitle" placeholder="Software Engineer" maxlength="40">
+            </div>
+
+            <div class="control-group">
+                <label for="input-description">Description</label>
+                <textarea id="input-description" rows="3" placeholder="Brief description about the person or product..." maxlength="120"></textarea>
+            </div>
+
+            <div class="control-group">
+                <label>Image Source</label>
+                <div class="image-tabs">
+                    <button id="tab-url" class="tab-btn active">URL</button>
+                    <button id="tab-upload" class="tab-btn">Upload</button>
+                </div>
+                
+                <div class="image-input-container">
+                    <input type="url" id="input-image-url" placeholder="https://example.com/photo.jpg">
+                    <input type="file" id="input-image-upload" accept="image/*" hidden>
+                    <label for="input-image-upload" id="upload-label" class="upload-label hidden">
+                        <span>Click to Upload Image</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="btn-reset" class="btn-secondary">Reset</button>
+                <button id="btn-download" class="btn-primary">Download Image</button>
+            </div>
+        </aside>
+
+        <!-- RIGHT PANEL: PREVIEW -->
+        <main class="preview-panel">
+            <div class="preview-container">
+                <!-- THE CARD -->
+                <div id="card-preview" class="card modern">
+                    <div class="card-image-wrapper">
+                        <img id="card-image" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=400&q=80" alt="Card Image">
+                    </div>
+                    <div class="card-content">
+                        <h2 id="card-title">Jane Doe</h2>
+                        <h3 id="card-subtitle">Software Engineer</h3>
+                        <p id="card-description">Brief description about the person or product...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="preview-note">Live Preview</div>
+        </main>
+    </div>
+
+    <!-- html2canvas for download functionality (Loaded via CDN as this is a standard frontend challenge allowed tool) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

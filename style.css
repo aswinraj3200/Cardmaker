@@ -1,0 +1,452 @@
+/* =========================================
+   1. RESET & VARIABLES
+   ========================================= */
+:root {
+    /* Color Palette */
+    --primary: #6366f1; /* Indigo 500 */
+    --primary-hover: #4f46e5;
+    --bg-app: #f8fafc;
+    --bg-panel: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+
+    /* Card Themes Variables (Default Modern) */
+    --card-bg: #ffffff;
+    --card-text: #1e293b;
+    --card-radius: 16px;
+    --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    
+    /* Layout */
+    --panel-width: 400px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    overflow: hidden; /* Prevent body scroll, panels scroll individually */
+}
+
+/* =========================================
+   2. APP LAYOUT
+   ========================================= */
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* Left Panel: Controls */
+.controls-panel {
+    width: var(--panel-width);
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border-color);
+    padding: 2rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.02);
+    z-index: 10;
+}
+
+/* Right Panel: Preview */
+.preview-panel {
+    flex: 1;
+    background-color: #f1f5f9;
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 20px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 2rem;
+}
+
+/* =========================================
+   3. CONTROLS STYLING
+   ========================================= */
+header h1 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.control-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+input[type="text"],
+input[type="url"],
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    background: #f8fafc;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Theme Switcher */
+.theme-switcher {
+    display: flex;
+    gap: 0.5rem;
+    background: #f1f5f9;
+    padding: 0.25rem;
+    border-radius: 10px;
+}
+
+.theme-btn {
+    flex: 1;
+    padding: 0.5rem;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.theme-btn:hover {
+    color: var(--text-main);
+}
+
+.theme-btn.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Image Tabs */
+.image-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 500;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.upload-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    color: var(--text-muted);
+    cursor: pointer;
+    background: #f8fafc;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+}
+
+.upload-label:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: #fff;
+}
+
+/* Action Buttons */
+.actions {
+    margin-top: auto;
+    display: flex;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.btn-primary, .btn-secondary {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex: 1;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+}
+
+.btn-secondary:hover {
+    background: #f1f5f9;
+    color: var(--text-main);
+}
+
+/* =========================================
+   4. PREVIEW & CARD STYLES
+   ========================================= */
+.preview-note {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+}
+
+.preview-container {
+    perspective: 1000px; /* For potential 3D effects */
+}
+
+/* BASE CARD STRUCTURE */
+.card {
+    width: 340px;
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    color: var(--card-text);
+}
+
+/* --- THEME: MODERN (Default) --- */
+.card.modern {
+    text-align: center;
+    padding-bottom: 2rem;
+}
+
+.card.modern .card-image-wrapper {
+    height: 140px;
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    margin-bottom: 3rem; /* Space for the avatar to overlap */
+    position: relative;
+}
+
+.card.modern img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    object-fit: cover;
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.card.modern .card-content {
+    padding: 0 1.5rem;
+}
+
+.card.modern h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.card.modern h3 {
+    color: var(--primary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+}
+
+.card.modern p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+/* --- THEME: MINIMAL --- */
+.card.minimal {
+    --card-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    --card-radius: 4px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 1.5rem;
+    width: 420px; /* Wider for horizontal layout */
+    text-align: left;
+}
+
+.card.minimal .card-image-wrapper {
+    flex-shrink: 0;
+    margin-right: 1.5rem;
+}
+
+.card.minimal img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.card.minimal h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.card.minimal h3 {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.card.minimal p {
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+/* --- THEME: GLASS --- */
+.card.glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    padding: 2rem;
+    border-radius: 24px;
+    text-align: left;
+}
+
+.card.glass .card-image-wrapper {
+    margin-bottom: 1.5rem;
+}
+
+.card.glass img {
+    width: 100%;
+    height: 200px;
+    border-radius: 16px;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.card.glass h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.75rem;
+    background: linear-gradient(45deg, #1e293b, #6366f1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 0px;
+}
+
+.card.glass h3 {
+    font-size: 1rem;
+    color: #64748b;
+    margin-bottom: 1rem;
+    font-weight: 400;
+}
+
+/* =========================================
+   5. RESPONSIVE
+   ========================================= */
+@media (max-width: 850px) {
+    body {
+        overflow: auto;
+        display: block;
+    }
+    
+    .app-container {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .controls-panel {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 1.5rem;
+    }
+
+    .preview-panel {
+        min-height: 500px;
+        padding: 2rem 1rem;
+    }
+
+    .card.minimal {
+        width: 100%;
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .card.minimal .card-image-wrapper {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+}
